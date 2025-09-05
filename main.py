@@ -1,3 +1,12 @@
+#!/usr/bin/env -S uv run
+# /// script
+# requires-python = ">=3.13"
+# dependencies = [
+#     "click",
+#     "numpy",
+#     "pandas",
+# ]
+# ///
 import numpy as np
 import pandas as pd
 import math;
@@ -35,4 +44,9 @@ def do_the_thing(n):
 do_the_thing(2)
 
 if __name__ == "__main__":
+    import click
+    @click.command()
+    @click.argument("n", default=2)
+    def main(n):
+        do_the_thing(n)
     main()
